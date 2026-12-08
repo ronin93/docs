@@ -349,10 +349,8 @@ Best for teams running `helm` directly without the scripts. Generate the require
 ```bash
 export API_KEY_SALT=$(openssl rand -base64 32)
 export JWT_SECRET=$(openssl rand -base64 32)
-export AGENT_BUILDER_ENCRYPTION_KEY=$(python3 -c \
-  "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())")
-export INSIGHTS_ENCRYPTION_KEY=$(python3 -c \
-  "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())")
+export AGENT_BUILDER_ENCRYPTION_KEY=$(openssl rand -base64 32 | tr '+/' '-_')
+export INSIGHTS_ENCRYPTION_KEY=$(openssl rand -base64 32 | tr '+/' '-_')
 export ADMIN_EMAIL="admin@example.com"
 export ADMIN_PASSWORD="<strong-password>"
 ```
@@ -704,4 +702,4 @@ For the full list of changes, see [`MIGRATION-0.16-to-0.17.md`](https://github.c
 - Reference the [GCP variables](/langsmith/self-host-terraform-gcp-variables) and the [quick reference](/langsmith/self-host-terraform-gcp-quick-reference).
 - Review the [GCP architecture](/langsmith/self-host-terraform-gcp-architecture) for module structure, traffic flow, and Workload Identity.
 - When something breaks, check the [GCP troubleshooting guide](/langsmith/self-host-terraform-gcp-troubleshooting).
-- Enable agent deployment in the UI with [Agent Server hosting](/langsmith/enable-self-hosted-deployment).
+- Enable agent deployment in the UI with [Agent Server hosting](/langsmith/enable-self-hosted-agent-server).
